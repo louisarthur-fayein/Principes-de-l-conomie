@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision Droit des affaires</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, exigeant, outil de travail — une salle d'étude, pas un jeu.
+   IDEA: le cahier de révision d'un juriste : fiches, onglets, tampon « maîtrisé ».
+   PICTURE: le grand anneau de progression + la barre par séance, au premier écran.
+   COLOUR and TYPE: blanc, encre, plans béton #d8d8d4, jaune sécurité #ffe600 pour l'action principale ; Hanken Grotesk.
+   LAYOUT: barre d'onglets en haut, colonne de travail centrée à 860px, tableau de bord en grille. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#141414,#efefea);--mut:light-dark(#5f5f5a,#a9a9a2);
+--plane:light-dark(#efefec,#252523);--plane2:light-dark(#d8d8d4,#34342f);--line:light-dark(#dcdcd7,#3a3a35);
+--acc:#ffe600;--accink:#141414;--ok:light-dark(#1f7a3a,#5fcf7f);--okbg:light-dark(#e3f3e7,#1d3324);
+--ko:light-dark(#b42318,#ff7b6e);--kobg:light-dark(#fbe7e5,#3a1f1c);--mid:light-dark(#b26b00,#f0b04a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(28px,4vw,40px);font-weight:600}h2{font-size:22px;font-weight:600}h3{font-size:17px;font-weight:600}
+p{margin:.3em 0 .8em}small,.mut{color:var(--mut)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:8px 16px}
+button:hover{border-color:var(--ink)}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}.pri:hover{border-color:var(--accink)}
+.dark{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.ghost{border-color:transparent;background:transparent;text-decoration:underline;padding-inline:6px}
+select,input[type=search]{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:8px max(3vw,12px);flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-block;width:14px;height:14px;background:var(--acc);border:2px solid var(--ink);border-radius:3px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav a.on{background:var(--ink);color:var(--bg)}nav a:hover:not(.on){background:var(--plane)}
+main{max-width:1180px;margin:auto;padding:24px max(3vw,12px) 64px}
+.narrow{max-width:860px;margin:auto}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.card{background:var(--plane);border-radius:14px;padding:20px}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}
+@media(max-width:900px){.c8,.c7,.c6,.c5,.c4{grid-column:span 12}}
+.hero{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:600px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring{position:relative;width:min(240px,70vw);aspect-ratio:1}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:clamp(40px,7vw,56px);font-weight:700;line-height:1}
+.ring b span{display:block;font-size:14px;font-weight:500;color:var(--mut);margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--bg);border-radius:10px;padding:12px}.kpi b{display:block;font-size:26px;font-weight:700;white-space:nowrap}.kpi small{font-size:13px}
+.bar{height:10px;background:var(--plane2);border-radius:6px;overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.sb{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.sb:last-child{border:0}.sb .t{font-weight:500}.sb .p{text-align:right;font-weight:700;white-space:nowrap}.sb .bar{grid-column:1/3}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
+.m-ok{background:var(--ok)}.m-mid{background:var(--mid)}.m-ko{background:var(--ko)}.m-no{background:var(--plane2)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.todo{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.todo:last-child{border:0}
+.pill{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--plane2);white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.ko{background:var(--kobg);color:var(--ko)}.pill.mid{color:var(--mid)}
+/* question */
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:14px;color:var(--mut)}
+.prog{height:6px;background:var(--plane2);border-radius:4px;margin-bottom:18px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ink)}
+.qtext{font-size:18px;font-weight:500;margin:0 0 16px;white-space:pre-line}
+.case{border-inline-start:4px solid var(--acc);padding-inline-start:14px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:12px 14px;border-radius:12px;background:var(--bg);border:2px solid var(--line);min-height:52px}
+.opt .l{width:30px;height:30px;border-radius:8px;display:grid;place-content:center;font-weight:700;background:var(--plane)}
+.opt.sel{border-color:var(--ink)}.opt.sel .l{background:var(--ink);color:var(--bg)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.good .l{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--ko);background:var(--kobg)}.opt.bad .l{background:var(--ko);color:#fff}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.fb{margin-top:18px;padding:16px;border-radius:12px;background:var(--plane)}
+.fb.ok{background:var(--okbg)}.fb.ko{background:var(--kobg)}.fb h3{margin:0 0 6px}
+.fiche ul{padding-inline-start:20px;margin:.4em 0}.fiche li{margin:.35em 0}
+details.n{border-bottom:1px solid var(--line);padding:4px 0}details.n summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;font-weight:500}
+details.n summary::-webkit-details-marker{display:none}details.n[open] summary{font-weight:700}
+.fbody{padding:0 0 16px}
+.flash{min-height:260px;display:grid;place-content:center;text-align:center;padding:28px;border-radius:16px;background:var(--plane);border:2px solid var(--line);cursor:pointer;font-size:20px;font-weight:500}
+.flash.back{background:var(--bg);font-size:18px;font-weight:400}
+.navq{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.navq button{min-width:40px;min-height:40px;padding:4px;border-radius:8px;font-size:14px}
+.navq .ans{background:var(--ink);color:var(--bg)}.navq .cur{outline:3px solid var(--acc)}.navq .flg{box-shadow:inset 0 -4px 0 var(--mid)}
+.timer{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-size:15px}td.num,th.num{text-align:right;white-space:nowrap}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips label{display:flex;gap:6px;align-items:center;padding:8px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);cursor:pointer;min-height:40px;font-size:15px}
+.chips input{accent-color:#141414;width:16px;height:16px}
+.big{font-size:clamp(40px,8vw,64px);font-weight:700;line-height:1}
+.hist{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px}.hist>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:110px;font-size:12px;color:var(--mut)}.hist i{display:block;width:100%;max-width:34px;background:var(--ink);border-radius:4px 4px 0 0;position:relative}.hist i span{position:absolute;top:-17px;left:-10px;right:-10px;text-align:center;color:var(--ink)}.hist em{font-style:normal;margin-top:4px}
+.kbd{font-size:13px;color:var(--mut)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:9;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.qtext{font-size:17px}.brand span{display:none}td,th{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand"><i></i>Droit des affaires <span class="mut" style="font-weight:500">· révision</span></div>
+  <nav id="nav">
+    <a href="#accueil">Tableau de bord</a><a href="#entrainement">Entraînement</a><a href="#fiches">Fiches</a><a href="#flashcards">Flashcards</a><a href="#erreurs">Erreurs</a><a href="#examen">Examen blanc</a><a href="#reglages">Progression</a>
+  </nav>
+</div></header>
+<main id="app"><p>Chargement…</p></main>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script>
+{
+/* ================= état & stockage ================= */
+const KEY='dda-revision-v1';
+const EXAM=new Date(2026,11,9,16,30);
+const DAY=864e5, MIN=6e4;
+const INTERVALS=[2*MIN,20*MIN,8*36e5,DAY,2.5*DAY,5*DAY];
+const MASTER=[.1,.35,.55,.75,.9,1];
+const PCORR=[.3,.5,.65,.78,.88,.95], PUNSEEN=.35;
+const fresh=()=>({v:1,ts:0,q:{},cards:{},exams:[],cal:{so:0,sk:0,ho:0,hk:0},log:{},read:{}});
+let S=fresh();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
+let db=null,dbDoc=null,saveT=null;
+function save(){S.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  clearTimeout(saveT);saveT=setTimeout(()=>{if(dbDoc)dbDoc.set({json:JSON.stringify(S),ts:S.ts}).catch(()=>{})},2500)}
+(async()=>{try{
+  if(!window.claude||!claude.use)return;
+  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
+  if(!d||!u)return;const id=await u.id();if(!id)return;
+  db=d;dbDoc=db.collection('data/users/'+id).doc('progress');
+  const snap=await Promise.race([dbDoc.get(),new Promise((_,j)=>setTimeout(()=>j('t'),10000))]);
+  const data=snap&&(snap.data?snap.data():snap);
+  if(data&&data.json&&data.ts>(S.ts||0)){S=Object.assign(fresh(),JSON.parse(data.json));try{localStorage.setItem(KEY,data.json)}catch(e){};toast('Progression synchronisée');route()}
+  else if(S.ts)dbDoc.set({json:JSON.stringify(S),ts:S.ts}).catch(()=>{});
+}catch(e){}})();
+
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s);
+const NBY=Object.fromEntries(NOTIONS.map(n=>[n.id,n]));
+const QBY=Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));
+QUESTIONS.forEach(q=>q.s=NBY[q.n].s);
+const pct=x=>Math.round(x*100);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+const qm=id=>{const r=S.q[id];return r?MASTER[r.b]:0};
+const qp=id=>{const r=S.q[id];return r?PCORR[r.b]:PUNSEEN};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const qsOf=f=>QUESTIONS.filter(f);
+const nm=nid=>avg(qsOf(q=>q.n===nid).map(q=>qm(q.id)));
+const sm=s=>avg(qsOf(q=>q.s===s).map(q=>qm(q.id)));
+const gm=()=>avg(QUESTIONS.map(q=>qm(q.id)));
+const seenN=f=>qsOf(f).filter(q=>S.q[q.id]).length;
+const dueN=()=>QUESTIONS.filter(q=>{const r=S.q[q.id];return r&&r.d<=Date.now()}).length;
+const status=m=>m===0?'no':m<.4?'ko':m<.75?'mid':'ok';
+const LBL={no:'Non vue',ko:'À revoir',mid:'En cours',ok:'Maîtrisée'};
+function predicted(){/* note attendue en répondant seulement si l'espérance est positive */
+  const e=avg(QUESTIONS.map(q=>{const p=qp(q.id);return Math.max(0,p-(1-p)/3)}));return e*30}
+function distBar(list){const c={ok:0,mid:0,ko:0,no:0};list.forEach(q=>c[status(qm(q.id))]++);const n=list.length||1;
+  return `<div class="bar">${['ok','mid','ko'].map(k=>`<i class="m-${k}" style="width:${c[k]/n*100}%"></i>`).join('')}</div>`}
+const legend=`<div class="legend"><span><i class="m-ok"></i>Maîtrisées</span><span><i class="m-mid"></i>En cours</span><span><i class="m-ko"></i>À revoir</span><span><i class="m-no"></i>Non vues</span></div>`;
+function logAns(){const k=todayKey();S.log[k]=(S.log[k]||0)+1}
+
+/* mise à jour de la répétition espacée */
+function record(id,res,conf){/* res: 1 juste, 0 faux, -1 passé ; conf: 'sure'|'hes'|null */
+  const r=S.q[id]||{b:-1,n:0,c:0,w:0,h:[]};const was=r.b;
+  if(res===1){ if(conf==='hes') r.b=was<0?1:Math.max(1,Math.min(was,3)); else r.b=was<0?2:Math.min(5,was+1); r.c++ }
+  else { r.b=0; if(res===0) r.w++ }
+  r.n++;r.t=Date.now();r.d=Date.now()+INTERVALS[r.b];r.h=(r.h||[]).concat(res===1?1:0).slice(-6);r.last=res;
+  S.q[id]=r;logAns();
+  if(conf==='sure'){res===1?S.cal.so++:res===0&&S.cal.sk++}
+  if(conf==='hes'){res===1?S.cal.ho++:res===0&&S.cal.hk++}
+}
+
+/* sélection intelligente */
+function pickSmart(n,filter){
+  const now=Date.now();const pool=qsOf(filter||(()=>true));
+  const nmc={};const nmOf=id=>nmc[id]??=nm(id);
+  const scored=pool.map(q=>{const r=S.q[q.id];let p;
+    if(!r)p=.75+Math.random()*.35;
+    else if(r.d<=now)p=1.1+(1-MASTER[r.b])+Math.min(1,(now-r.d)/DAY)*.3+Math.random()*.2;
+    else p=(1-MASTER[r.b])*.35+Math.random()*.15;
+    p+=(1-nmOf(q.n))*.4;return{q,p}});
+  scored.sort((a,b)=>b.p-a.p);
+  /* éviter plus de 3 questions d'une même notion */
+  const out=[],cnt={};for(const s of scored){if((cnt[s.q.n]||0)>=3)continue;cnt[s.q.n]=(cnt[s.q.n]||0)+1;out.push(s.q);if(out.length>=n)break}
+  if(out.length<n)for(const s of scored){if(!out.includes(s.q))out.push(s.q);if(out.length>=n)break}
+  return shuffle(out)}
+
+/* ================= vues ================= */
+const views={};
+function setNav(h){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h))}
+let examState=null,train=null;
+function route(){let h=(location.hash||'#accueil').slice(1);if(!views[h])h='accueil';setNav(h);
+  if(h!=='examen'&&examState&&examState.running){/* l'examen continue en arrière-plan */}
+  views[h]();window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+function go(h){if(location.hash==='#'+h)route();else location.hash=h}
+
+/* ---------- Tableau de bord ---------- */
+views.accueil=()=>{
+  const g=gm(),seen=seenN(()=>true),tot=QUESTIONS.length,due=dueN();
+  const ms=EXAM-Date.now();const days=Math.max(0,Math.ceil(ms/DAY));
+  const left=tot-seen;const perDay=days>0?Math.ceil(left/Math.max(1,days-1||1)):left;
+  const pred=predicted();
+  const weak=NOTIONS.map(n=>({n,m:nm(n.id),seen:seenN(q=>q.n===n.id)})).sort((a,b)=>((a.seen?a.m:.6)-(b.seen?b.m:.6))||(a.n.s-b.n.s)).slice(0,5);
+  const C=2*Math.PI*52;
+  const last7=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*DAY);const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();return{d,v:S.log[k]||0}});
+  const mx=Math.max(10,...last7.map(x=>x.v));
+  $('#app').innerHTML=`
+  <div class="grid">
+    <section class="card c8"><div class="hero">
+      <div class="ring" aria-label="Maîtrise globale ${pct(g)} %"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--plane2)" stroke-width="12"/>
+        <circle cx="60" cy="60" r="52" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-g)}"/>
+        <circle cx="60" cy="60" r="45.5" fill="none" stroke="var(--ink)" stroke-width="1"/></svg>
+        <b>${pct(g)} %<span>maîtrise globale</span></b></div>
+      <div>
+        <h1>${g<.15?'On commence la révision':g<.5?'Bonne lancée, continue':g<.8?'Tu tiens le programme':'Prêt pour l’examen'}</h1>
+        <p class="mut">Examen QCM le mercredi 9 décembre à 16 h 30, salle A.030 — 30 questions, 1 h 30, +1 / −1/3 / 0.</p>
+        <div class="kpis">
+          <div class="kpi"><b>${days} j</b><small>avant l'examen</small></div>
+          <div class="kpi"><b>${(pred/30*20).toFixed(1)}/20</b><small>note estimée (${pred.toFixed(1)}/30)</small></div>
+          <div class="kpi"><b>${seen}/${tot}</b><small>questions vues</small></div>
+          <div class="kpi"><b>${due}</b><small>révisions dues</small></div>
+        </div>
+        <div class="row"><button class="pri" id="bGo">Lancer ma séance du jour (15 questions)</button><button id="bExam">Examen blanc</button></div>
+      </div></div></section>
+    <section class="card c4"><h2>Objectif du jour</h2>
+      <p>${left>0?`Il te reste <b>${left}</b> questions jamais vues. Pour tout couvrir d'ici l'examen : <b>~${perDay} nouvelles questions par jour</b>, plus les révisions dues.`:'Toutes les questions ont été vues : concentre-toi sur les révisions dues, les erreurs et les examens blancs.'}</p>
+      <p class="mut" style="font-size:14px">Activité des 7 derniers jours</p>
+      <div class="hist">${last7.map(x=>`<div title="${x.v} réponses"><i style="height:${Math.max(3,x.v/mx*90)}px"><span>${x.v||''}</span></i><em>${'DLMMJVS'[x.d.getDay()]}</em></div>`).join('')}</div>
+    </section>
+    <section class="card c7"><h2>Maîtrise par séance</h2>
+      ${SESSIONS.map(s=>{const l=qsOf(q=>q.s===s.id);return `<div class="sb" data-s="${s.id}" role="button" tabindex="0"><span class="t">${s.id}. ${s.t}</span><span class="p">${pct(sm(s.id))} %</span>${distBar(l)}</div>`}).join('')}
+      ${legend}
+    </section>
+    <section class="card c5"><h2>Tes points faibles</h2><p class="mut">Les notions les moins maîtrisées, à travailler en priorité.</p>
+      ${weak.map(w=>`<div class="todo"><div><b>${w.n.t}</b><br><small>Séance ${w.n.s} · <span class="pill ${status(w.m)}">${LBL[status(w.m)]}</span></small></div><button data-train="${w.n.id}">S'entraîner</button></div>`).join('')}
+    </section>
+    ${S.exams.length?`<section class="card c12"><h2>Examens blancs</h2><table><thead><tr><th>Date</th><th class="num">Bonnes</th><th class="num">Fausses</th><th class="num">Sans réponse</th><th class="num">Score /30</th><th class="num">Note /20</th></tr></thead><tbody>
+      ${S.exams.slice(-6).reverse().map(e=>`<tr><td>${new Date(e.ts).toLocaleDateString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td class="num">${e.c}</td><td class="num">${e.w}</td><td class="num">${e.b}</td><td class="num">${e.raw.toFixed(2)}</td><td class="num"><b>${(e.raw/30*20).toFixed(1)}</b></td></tr>`).join('')}</tbody></table></section>`:''}
+  </div>`;
+  $('#bGo').onclick=()=>startTrain(pickSmart(15),'Séance du jour');
+  $('#bExam').onclick=()=>go('examen');
+  document.querySelectorAll('[data-train]').forEach(b=>b.onclick=()=>startTrain(pickSmart(10,q=>q.n===b.dataset.train),NBY[b.dataset.train].t));
+  document.querySelectorAll('.sb').forEach(b=>{const f=()=>{fichesOpen=+b.dataset.s;go('fiches')};b.onclick=f;b.onkeydown=e=>{if(e.key==='Enter')f()}});
+};
+
+/* ---------- Entraînement ---------- */
+views.entrainement=()=>{
+  if(train&&!train.done)return renderQ();
+  const sel=new Set(SESSIONS.map(s=>s.id));
+  $('#app').innerHTML=`<div class="narrow"><h1>Entraînement</h1>
+   <p class="mut">L'algorithme choisit d'abord les questions dues, puis les nouvelles, en insistant sur tes notions faibles. Une question ratée revient plus loin dans la séance et dans les jours suivants.</p>
+   <div class="card"><h3>Séances à inclure</h3><div class="chips" id="chips">${SESSIONS.map(s=>`<label><input type="checkbox" value="${s.id}" checked> ${s.id}. ${s.t}</label>`).join('')}</div>
+   <div class="row" style="margin-top:14px"><button class="ghost" id="all">Tout cocher</button><button class="ghost" id="none">Tout décocher</button></div>
+   <div class="row" style="margin-top:12px"><label>Nombre de questions <select id="nb"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></label>
+   <label>Type <select id="ty"><option value="smart">Intelligent (recommandé)</option><option value="new">Nouvelles uniquement</option><option value="cas">Cas pratiques uniquement</option><option value="due">Révisions dues uniquement</option></select></label></div>
+   <div class="acts"><button class="pri" id="start">Commencer</button></div></div>
+   <div class="card" style="margin-top:16px"><h3>Comment répondre</h3><p>Choisis une réponse puis valide en indiquant ta confiance : <b>Sûr</b> ou <b>J'hésite</b>. Une réponse juste mais hésitante sera revue plus tôt. <b>Je ne sais pas</b> = la question à l'examen que tu laisserais vide. Raccourcis : touches 1–4, Entrée = sûr, H = j'hésite, N = je ne sais pas, Entrée = suivante.</p></div></div>`;
+  const boxes=()=>[...document.querySelectorAll('#chips input')];
+  $('#all').onclick=()=>boxes().forEach(b=>b.checked=true);$('#none').onclick=()=>boxes().forEach(b=>b.checked=false);
+  $('#start').onclick=()=>{const ss=new Set(boxes().filter(b=>b.checked).map(b=>+b.value));if(!ss.size)return toast('Coche au moins une séance');
+    const n=+$('#nb').value,ty=$('#ty').value,now=Date.now();
+    let f=q=>ss.has(q.s);
+    if(ty==='new')f=q=>ss.has(q.s)&&!S.q[q.id];if(ty==='cas')f=q=>ss.has(q.s)&&q.cas;if(ty==='due')f=q=>ss.has(q.s)&&S.q[q.id]&&S.q[q.id].d<=now;
+    const l=pickSmart(n,f);if(!l.length)return toast('Aucune question ne correspond');startTrain(l,'Entraînement')};
+};
+function startTrain(list,title){train={title,list:list.map(q=>q.id),i:0,res:[],reins:{},title,ans:null,done:false};location.hash='entrainement';if(location.hash==='#entrainement')renderQ()}
+function optOrder(q){return q.fix?[0,1,2,3]:shuffle([0,1,2,3])}
+function renderQ(){
+  const t=train;if(t.i>=t.list.length)return endTrain();
+  const q=QBY[t.list[t.i]];if(!t.cur||t.cur.id!==q.id||t.cur.k!==t.i)t.cur={id:q.id,k:t.i,ord:optOrder(q),sel:null,done:false};
+  const c=t.cur,n=NBY[q.n],r=S.q[q.id];
+  $('#app').innerHTML=`<div class="narrow">
+   <div class="qhead"><span>${t.title} · question ${t.i+1}/${t.list.length}</span><span>Séance ${n.s} · ${n.t} ${r?`· <span class="pill ${status(qm(q.id))}">${LBL[status(qm(q.id))]}</span>`:'· <span class="pill">Nouvelle</span>'}</span></div>
+   <div class="prog"><i style="width:${t.i/t.list.length*100}%"></i></div>
+   <p class="qtext ${q.cas?'case':''}">${q.q}</p>
+   <div class="opts">${c.ord.map((oi,k)=>{let cl='';if(c.done){if(oi===q.a)cl='good';else if(oi===c.sel)cl='bad'}else if(oi===c.sel)cl='sel';
+     return `<button class="opt ${cl}" data-o="${oi}" ${c.done?'disabled style="opacity:1"':''}><span class="l">${'ABCD'[k]}</span><span>${q.o[oi]}</span></button>`}).join('')}</div>
+   ${c.done?`<div class="fb ${c.res===1?'ok':'ko'}"><h3>${c.res===1?'Bonne réponse':c.res===0?'Mauvaise réponse':'Question passée'}${c.res!==1?` — la bonne réponse était ${'ABCD'[c.ord.indexOf(q.a)]}`:''}</h3><p>${q.e}</p>
+     <details><summary style="cursor:pointer;font-weight:500">Revoir la fiche : ${n.t}</summary><div class="fiche">${n.f}</div></details></div>
+     <div class="acts"><button class="dark" id="next">${t.i+1>=t.list.length?'Voir le bilan':'Question suivante'} →</button><button class="ghost" id="stop">Arrêter la séance</button></div>`
+   :`<div class="acts"><button class="pri" id="vs" ${c.sel===null?'disabled':''}>Valider · sûr</button><button id="vh" ${c.sel===null?'disabled':''}>Valider · j'hésite</button><button class="ghost" id="vn">Je ne sais pas</button></div><p class="kbd">1–4 choisir · Entrée sûr · H hésite · N passer</p>`}
+  </div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(c.done)return;c.sel=+b.dataset.o;renderQ()});
+  if(c.done){$('#next').onclick=nextQ;$('#stop').onclick=endTrain;$('#next').focus()}
+  else{$('#vs').onclick=()=>answer('sure');$('#vh').onclick=()=>answer('hes');$('#vn').onclick=()=>answer(null,true)}
+}
+function answer(conf,skip){const t=train,c=t.cur,q=QBY[c.id];if(!skip&&c.sel===null)return;
+  c.res=skip?-1:(c.sel===q.a?1:0);c.done=true;record(q.id,c.res,skip?null:conf);t.res.push({id:q.id,res:c.res,conf});
+  if(c.res!==1&&!t.reins[q.id]){t.reins[q.id]=1;t.list.splice(Math.min(t.list.length,t.i+5),0,q.id)}
+  save();renderQ()}
+function nextQ(){train.i++;renderQ()}
+function endTrain(){const t=train;t.done=true;const first={};t.res.forEach(r=>{if(!(r.id in first))first[r.id]=r.res});
+  const ids=Object.keys(first),ok=ids.filter(i=>first[i]===1).length,ko=ids.filter(i=>first[i]===0).length,sk=ids.filter(i=>first[i]===-1).length;
+  const raw=ok-ko/3;const notions=[...new Set(ids.filter(i=>first[i]!==1).map(i=>QBY[i].n))];
+  $('#app').innerHTML=`<div class="narrow"><h1>Bilan de la séance</h1>
+   <div class="kpis"><div class="kpi"><b>${ok}</b><small>justes du premier coup</small></div><div class="kpi"><b>${ko}</b><small>fausses</small></div><div class="kpi"><b>${sk}</b><small>passées</small></div><div class="kpi"><b>${ids.length?(raw/ids.length*20).toFixed(1):'–'}/20</b><small>au barème de l'examen</small></div><div class="kpi"><b>${pct(gm())} %</b><small>maîtrise globale</small></div></div>
+   ${notions.length?`<div class="card"><h3>Notions à retravailler</h3>${notions.map(id=>`<div class="todo"><span>${NBY[id].t} <small class="mut">· séance ${NBY[id].s}</small></span><button data-f="${id}">Lire la fiche</button></div>`).join('')}</div>`:'<div class="card"><h3>Sans faute</h3><p>Toutes les questions justes du premier coup. Elles reviendront plus tard pour consolider.</p></div>'}
+   <div class="acts"><button class="pri" id="again">Nouvelle séance</button><button id="home">Tableau de bord</button></div></div>`;
+  $('#again').onclick=()=>{train=null;startTrain(pickSmart(15),'Séance du jour')};$('#home').onclick=()=>{train=null;go('accueil')};
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fichesOpen=NBY[b.dataset.f].s;fichesNotion=b.dataset.f;train=null;go('fiches')});
+}
+
+/* ---------- Fiches ---------- */
+let fichesOpen=1,fichesNotion=null,fichesQ='';
+views.fiches=()=>{
+  const sQ=fichesQ.trim().toLowerCase();
+  const strip=h=>h.replace(/<[^>]+>/g,' ').toLowerCase();
+  const list=sQ?NOTIONS.filter(n=>(n.t+' '+strip(n.f)).toLowerCase().includes(sQ)):NOTIONS.filter(n=>n.s===fichesOpen);
+  $('#app').innerHTML=`<div class="narrow"><h1>Fiches de cours</h1>
+   <p class="mut">Synthèse des slides harmonisées, notion par notion. Lis la fiche, puis teste-toi tout de suite dessus.</p>
+   <div class="row" style="margin-bottom:12px"><select id="ses" aria-label="Séance">${SESSIONS.map(s=>`<option value="${s.id}" ${s.id===fichesOpen?'selected':''}>Séance ${s.id} · ${s.t} — ${pct(sm(s.id))} %</option>`).join('')}</select>
+   <input type="search" id="q" placeholder="Rechercher (ex. drag along, 2/3, CJIP)" value="${fichesQ.replace(/"/g,'&quot;')}" style="flex:1"></div>
+   ${sQ?`<p class="mut">${list.length} fiche(s) pour « ${fichesQ.replace(/</g,'&lt;')} »</p>`:''}
+   <div>${list.map(n=>{const m=nm(n.id),st=status(m),nq=qsOf(q=>q.n===n.id).length;return `<details class="n" ${n.id===fichesNotion||sQ?'open':''} data-id="${n.id}"><summary><span>${sQ?`<small class="mut">S${n.s} · </small>`:''}${n.t}${S.read[n.id]?' <small class="mut">· lue</small>':''}</span><span class="pill ${st}">${pct(m)} %</span></summary>
+     <div class="fbody fiche">${n.f}<div class="row" style="margin-top:10px"><button class="pri" data-t="${n.id}">Me tester (${Math.min(nq,8)} questions)</button><button data-r="${n.id}">${S.read[n.id]?'Lue ✓':'Marquer comme lue'}</button></div></div></details>`}).join('')}</div>
+   ${!sQ?`<div class="acts"><button class="dark" id="tsess">Entraînement sur toute la séance ${fichesOpen}</button></div>`:''}</div>`;
+  $('#ses').onchange=e=>{fichesOpen=+e.target.value;fichesNotion=null;fichesQ='';views.fiches()};
+  const qi=$('#q');qi.oninput=e=>{fichesQ=e.target.value;clearTimeout(qi._t);qi._t=setTimeout(()=>{views.fiches();const n=$('#q');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>startTrain(pickSmart(8,q=>q.n===b.dataset.t),NBY[b.dataset.t].t));
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.read[b.dataset.r]=Date.now();save();b.textContent='Lue ✓'});
+  if($('#tsess'))$('#tsess').onclick=()=>startTrain(pickSmart(15,q=>q.s===fichesOpen),'Séance '+fichesOpen);
+  if(fichesNotion){const d=document.querySelector(`[data-id="${fichesNotion}"]`);if(d)setTimeout(()=>d.scrollIntoView({block:'start'}),50);fichesNotion=null}
+};
+
+/* ---------- Flashcards ---------- */
+let fc=null;
+views.flashcards=()=>{
+  if(fc&&fc.i<fc.list.length)return renderCard();
+  const now=Date.now();const ready=CARDS.map((c,i)=>i).filter(i=>{const r=S.cards[i];return !r||r.d<=now});
+  $('#app').innerHTML=`<div class="narrow"><h1>Flashcards</h1><p class="mut">Les chiffres, seuils et définitions à connaître par cœur (majorités, seuils de dominance, conditions…). Retourne la carte, puis dis honnêtement si tu savais.</p>
+   <div class="card"><div class="row"><label>Séance <select id="fs"><option value="0">Toutes</option>${SESSIONS.map(s=>`<option value="${s.id}">${s.id}. ${s.t}</option>`).join('')}</select></label>
+   <label>Cartes <select id="fm"><option value="due">À revoir (${ready.length})</option><option value="all">Toutes (${CARDS.length})</option></select></label></div>
+   <div class="acts"><button class="pri" id="fgo">Commencer</button></div></div></div>`;
+  $('#fgo').onclick=()=>{const s=+$('#fs').value,m=$('#fm').value;let l=CARDS.map((c,i)=>i).filter(i=>!s||NBY[CARDS[i].n].s===s);
+    if(m==='due')l=l.filter(i=>{const r=S.cards[i];return !r||r.d<=Date.now()});if(!l.length)return toast('Aucune carte à revoir ici');
+    fc={list:shuffle(l).slice(0,25),i:0,flip:false,ok:0};renderCard()};
+};
+function renderCard(){const i=fc.list[fc.i],c=CARDS[i],n=NBY[c.n];
+  $('#app').innerHTML=`<div class="narrow"><div class="qhead"><span>Carte ${fc.i+1}/${fc.list.length}</span><span>Séance ${n.s} · ${n.t}</span></div>
+   <div class="prog"><i style="width:${fc.i/fc.list.length*100}%"></i></div>
+   <div class="flash ${fc.flip?'back':''}" id="card" role="button" tabindex="0">${fc.flip?`<div><p class="mut" style="font-size:15px;margin-bottom:10px">${c.f}</p><div>${c.b}</div></div>`:`<div>${c.f}<p class="kbd" style="margin-top:16px">Clique ou Espace pour retourner</p></div>`}</div>
+   <div class="acts">${fc.flip?`<button class="pri" id="yes">Je savais</button><button id="no">À revoir</button>`:`<button class="dark" id="flip">Retourner</button>`}<button class="ghost" id="fq">Quitter</button></div></div>`;
+  const flip=()=>{fc.flip=true;renderCard()};$('#card').onclick=()=>{if(!fc.flip)flip()};
+  if(fc.flip){$('#yes').onclick=()=>rateCard(1);$('#no').onclick=()=>rateCard(0)}else $('#flip').onclick=flip;
+  $('#fq').onclick=()=>{fc=null;views.flashcards()}}
+function rateCard(ok){const i=fc.list[fc.i];const r=S.cards[i]||{b:0};r.b=ok?Math.min(5,r.b+1):0;r.d=Date.now()+(ok?[0,DAY*.5,DAY,2*DAY,3*DAY,5*DAY][r.b]:5*MIN);S.cards[i]=r;
+  if(!ok&&!fc.list.slice(fc.i+1).includes(i))fc.list.splice(Math.min(fc.list.length,fc.i+4),0,i);
+  fc.ok+=ok;fc.i++;fc.flip=false;save();
+  if(fc.i>=fc.list.length){$('#app').innerHTML=`<div class="narrow"><h1>Paquet terminé</h1><p>${fc.ok} cartes sues. Les cartes ratées reviendront dans quelques minutes, les autres dans les prochains jours.</p><div class="acts"><button class="pri" id="fa">Autre paquet</button><button id="fh">Tableau de bord</button></div></div>`;
+    $('#fa').onclick=()=>{fc=null;views.flashcards()};$('#fh').onclick=()=>{fc=null;go('accueil')}}else renderCard()}
+
+/* ---------- Erreurs ---------- */
+views.erreurs=()=>{
+  const l=QUESTIONS.filter(q=>{const r=S.q[q.id];return r&&r.last!==1}).sort((a,b)=>S.q[b.id].t-S.q[a.id].t);
+  const fragile=QUESTIONS.filter(q=>{const r=S.q[q.id];return r&&r.last===1&&r.w>0&&r.b<3});
+  $('#app').innerHTML=`<div class="narrow"><h1>Mes erreurs</h1>
+   <p class="mut">Questions dont ta dernière réponse était fausse ou passée (${l.length}), et questions fragiles déjà ratées une fois (${fragile.length}).</p>
+   <div class="acts" style="margin-bottom:16px"><button class="pri" id="e1" ${l.length?'':'disabled'}>Refaire mes erreurs (${Math.min(l.length,20)})</button><button id="e2" ${fragile.length?'':'disabled'}>Consolider les fragiles (${Math.min(fragile.length,20)})</button></div>
+   ${l.length?l.map(q=>{const n=NBY[q.n];return `<details class="n"><summary><span><small class="mut">S${n.s} · ${n.t}</small><br>${q.q.length>160?q.q.slice(0,160)+'…':q.q}</span><span class="pill ko">${S.q[q.id].w}×</span></summary>
+     <div class="fbody"><p class="qtext" style="font-size:16px">${q.q}</p><p><b>Réponse :</b> ${q.o[q.a]}</p><p class="mut">${q.e}</p></div></details>`}).join(''):'<div class="card"><p>Aucune erreur en attente. Lance une séance pour en trouver !</p></div>'}</div>`;
+  $('#e1').onclick=()=>startTrain(shuffle(l).slice(0,20),'Mes erreurs');
+  $('#e2').onclick=()=>startTrain(shuffle(fragile).slice(0,20),'Questions fragiles');
+};
+
+/* ---------- Examen blanc ---------- */
+function buildExam(){/* 3 questions par séance + 3 au hasard, format de l'examen */
+  let picked=[];SESSIONS.forEach(s=>{picked=picked.concat(shuffle(qsOf(q=>q.s===s.id)).slice(0,3))});
+  const rest=shuffle(QUESTIONS.filter(q=>!picked.includes(q)));picked=picked.concat(rest.slice(0,30-picked.length));
+  return shuffle(picked).map(q=>({id:q.id,ord:optOrder(q),sel:null,flag:false}))}
+let examTick=null;
+views.examen=()=>{
+  if(examState&&examState.running)return renderExam();
+  if(examState&&examState.result)return renderExamResult();
+  const cal=S.cal,hn=cal.ho+cal.hk,hp=hn?cal.ho/hn:null;
+  $('#app').innerHTML=`<div class="narrow"><h1>Examen blanc</h1>
+   <p>Conditions réelles : <b>30 questions</b>, <b>1 h 30</b>, 4 choix et une seule bonne réponse, toutes les séances. Barème : <b>+1</b> juste, <b>−1/3</b> faux, <b>0</b> sans réponse. Correction à la fin uniquement.</p>
+   <div class="card"><h3>Stratégie de réponse</h3><p>Répondre au hasard entre 4 choix rapporte 0 en moyenne. Dès que tu élimines une réponse, répondre devient rentable en moyenne (+1/9 point avec 3 choix restants, +1/3 avec 2).</p>
+   ${hp!==null&&hn>=8?`<p>Tes statistiques : quand tu hésites, tu as raison <b>${pct(hp)} %</b> du temps (sur ${hn} réponses) — ${hp>.25?`espérance <b>${(hp-(1-hp)/3>0?'+':'')}${(hp-(1-hp)/3).toFixed(2)}</b> point par question : <b>réponds quand tu hésites</b>.`:'en dessous de 25 % : <b>laisse vide</b> quand tu hésites vraiment.'}</p>`:'<p class="mut">Utilise les boutons « sûr / j\'hésite » à l\'entraînement : l\'appli calculera s\'il est rentable pour toi de répondre quand tu hésites.</p>'}
+   </div><div class="acts"><button class="pri" id="xs">Démarrer l'examen (1 h 30)</button></div></div>`;
+  $('#xs').onclick=()=>{examState={running:true,qs:buildExam(),i:0,start:Date.now(),end:Date.now()+90*MIN};renderExam()};
+};
+function fmt(ms){ms=Math.max(0,ms);const m=Math.floor(ms/MIN),s=Math.floor(ms%MIN/1000);return `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
+function renderExam(){const X=examState,c=X.qs[X.i],q=QBY[c.id];
+  $('#app').innerHTML=`<div class="narrow">
+   <div class="qhead"><span>Examen blanc · question ${X.i+1}/30</span><span class="timer" id="tm">${fmt(X.end-Date.now())}</span></div>
+   <div class="navq">${X.qs.map((x,k)=>`<button data-k="${k}" class="${x.sel!==null?'ans':''} ${k===X.i?'cur':''} ${x.flag?'flg':''}" aria-label="Question ${k+1}">${k+1}</button>`).join('')}</div>
+   <p class="qtext ${q.cas?'case':''}">${q.q}</p>
+   <div class="opts">${c.ord.map((oi,k)=>`<button class="opt ${c.sel===oi?'sel':''}" data-o="${oi}"><span class="l">${'ABCD'[k]}</span><span>${q.o[oi]}</span></button>`).join('')}</div>
+   <div class="acts"><button id="xp" ${X.i===0?'disabled':''}>← Précédente</button><button id="xn" class="dark">${X.i===29?'Terminer':'Suivante →'}</button>
+   <button class="ghost" id="xc">${c.sel!==null?'Effacer ma réponse':''}</button><button class="ghost" id="xf">${c.flag?'Retirer le marqueur':'Marquer pour revoir'}</button></div>
+   <p class="mut">${X.qs.filter(x=>x.sel!==null).length}/30 répondues. <button class="ghost" id="xend">Rendre la copie</button></p>
+   <div id="conf"></div></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{c.sel=+b.dataset.o;renderExam()});
+  document.querySelectorAll('.navq button').forEach(b=>b.onclick=()=>{X.i=+b.dataset.k;renderExam()});
+  $('#xp').onclick=()=>{X.i--;renderExam()};$('#xn').onclick=()=>{if(X.i<29){X.i++;renderExam()}else confirmEnd()};
+  if(c.sel!==null)$('#xc').onclick=()=>{c.sel=null;renderExam()};else $('#xc').style.display='none';
+  $('#xf').onclick=()=>{c.flag=!c.flag;renderExam()};$('#xend').onclick=confirmEnd;
+  clearInterval(examTick);examTick=setInterval(()=>{const t=$('#tm');if(!examState||!examState.running)return clearInterval(examTick);
+    if(Date.now()>=examState.end){clearInterval(examTick);finishExam();return}if(t)t.textContent=fmt(examState.end-Date.now())},1000);
+}
+function confirmEnd(){const X=examState,blank=X.qs.filter(x=>x.sel===null).length,fl=X.qs.filter(x=>x.flag).length;
+  $('#conf').innerHTML=`<div class="card" style="margin-top:12px"><p>${blank?`<b>${blank}</b> question(s) sans réponse. `:''}${fl?`<b>${fl}</b> marquée(s) pour revoir. `:''}Rendre la copie ?</p><div class="row"><button class="pri" id="cy">Rendre</button><button id="cn">Continuer</button></div></div>`;
+  $('#cy').onclick=finishExam;$('#cn').onclick=()=>$('#conf').innerHTML=''}
+function finishExam(){const X=examState;clearInterval(examTick);X.running=false;let c=0,w=0,b=0;const by={};
+  X.qs.forEach(x=>{const q=QBY[x.id];by[q.s]=by[q.s]||{c:0,w:0,b:0};
+    if(x.sel===null){b++;by[q.s].b++;const r=S.q[q.id];if(r)r.d=Date.now()}
+    else if(x.sel===q.a){c++;by[q.s].c++;record(q.id,1,'sure')}else{w++;by[q.s].w++;record(q.id,0,'sure')}});
+  const raw=c-w/3;X.result={c,w,b,raw,by,dur:Date.now()-X.start};S.exams.push({ts:Date.now(),c,w,b,raw});save();renderExamResult()}
+function renderExamResult(){const X=examState,R=X.result;
+  $('#app').innerHTML=`<div class="narrow"><h1>Résultat de l'examen blanc</h1>
+   <div class="card"><div class="row" style="gap:28px"><div><div class="big">${(R.raw/30*20).toFixed(1)}<small style="font-size:24px">/20</small></div><small>${R.raw.toFixed(2)} / 30 points · durée ${fmt(R.dur)}</small></div>
+   <div class="kpis" style="flex:1"><div class="kpi"><b>${R.c}</b><small>justes (+${R.c})</small></div><div class="kpi"><b>${R.w}</b><small>fausses (−${(R.w/3).toFixed(2)})</small></div><div class="kpi"><b>${R.b}</b><small>sans réponse</small></div></div></div></div>
+   <h2 style="margin-top:20px">Par séance</h2><table><thead><tr><th>Séance</th><th class="num">Justes</th><th class="num">Fausses</th><th class="num">Vides</th></tr></thead><tbody>
+   ${SESSIONS.map(s=>{const v=R.by[s.id]||{c:0,w:0,b:0};return `<tr><td>${s.id}. ${s.t}</td><td class="num">${v.c}</td><td class="num">${v.w}</td><td class="num">${v.b}</td></tr>`}).join('')}</tbody></table>
+   <h2 style="margin-top:20px">Correction</h2>
+   ${X.qs.map((x,k)=>{const q=QBY[x.id],okk=x.sel===q.a,st=x.sel===null?'':okk?'ok':'ko';return `<details class="n"><summary><span><b>${k+1}.</b> ${q.q.length>130?q.q.slice(0,130)+'…':q.q}</span><span class="pill ${st}">${x.sel===null?'vide':okk?'+1':'−1/3'}</span></summary>
+     <div class="fbody"><p class="qtext" style="font-size:16px">${q.q}</p>${x.ord.map((oi,j)=>`<p style="margin:.2em 0">${oi===q.a?'✓':oi===x.sel?'✗':'·'} <b>${'ABCD'[j]}.</b> ${q.o[oi]}</p>`).join('')}<p class="mut" style="margin-top:8px">${q.e}</p></div></details>`}).join('')}
+   <div class="acts"><button class="pri" id="rn">Nouvel examen blanc</button><button id="rh">Tableau de bord</button></div></div>`;
+  $('#rn').onclick=()=>{examState=null;views.examen()};$('#rh').onclick=()=>{examState=null;go('accueil')}}
+
+/* ---------- Progression / réglages ---------- */
+views.reglages=()=>{
+  const cal=S.cal;const sn=cal.so+cal.sk,hn=cal.ho+cal.hk;
+  $('#app').innerHTML=`<div class="narrow"><h1>Progression détaillée</h1>
+   <div class="card"><h3>Calibration de ta confiance</h3><table><tbody>
+    <tr><td>Quand tu es « sûr »</td><td class="num">${sn?pct(cal.so/sn)+' % juste':'–'}</td><td class="num mut">${sn} rép.</td></tr>
+    <tr><td>Quand tu « hésites »</td><td class="num">${hn?pct(cal.ho/hn)+' % juste':'–'}</td><td class="num mut">${hn} rép.</td></tr></tbody></table>
+    <p class="mut" style="margin-top:8px">${sn>=10&&cal.so/sn<.85?'Attention : tu te trompes souvent quand tu te crois sûr. Relis les fiches des notions concernées.':'Plus tu valides honnêtement ta confiance, plus l\'estimation de ta note est fiable.'}</p></div>
+   <h2 style="margin-top:20px">Toutes les notions</h2>
+   <table class="stack"><thead><tr><th>Notion</th><th class="num">Vues</th><th class="num">Maîtrise</th></tr></thead><tbody>
+   ${NOTIONS.map(n=>{const l=qsOf(q=>q.n===n.id),m=nm(n.id);return `<tr><td><small class="mut">S${n.s}</small> ${n.t}</td><td class="num">${seenN(q=>q.n===n.id)}/${l.length}</td><td class="num"><span class="pill ${status(m)}">${pct(m)} %</span></td></tr>`}).join('')}</tbody></table>
+   <div class="card" style="margin-top:20px"><h3>Sauvegarde</h3><p class="mut">Ta progression est enregistrée dans ce navigateur${dbDoc?' et synchronisée avec ton compte':''}. Pour la transférer, copie le code ci-dessous et colle-le sur l'autre appareil.</p>
+    <div class="row"><button id="cp">Copier mon code de progression</button><button id="im">Importer un code</button><button class="ghost" id="rs" style="color:var(--ko)">Tout réinitialiser</button></div><div id="io"></div></div></div>`;
+  $('#cp').onclick=async()=>{const t=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(t);toast('Code copié')}catch(e){$('#io').innerHTML=`<p>Copie ce code :</p><textarea readonly>${t}</textarea>`}};
+  $('#im').onclick=()=>{$('#io').innerHTML=`<textarea id="it" placeholder="Colle ton code ici"></textarea><button class="pri" id="ig">Importer</button>`;
+    $('#ig').onclick=()=>{try{S=Object.assign(fresh(),JSON.parse(decodeURIComponent(escape(atob($('#it').value.trim())))));save();toast('Progression importée');views.reglages()}catch(e){toast('Code invalide')}}};
+  $('#rs').onclick=()=>{$('#io').innerHTML=`<p><b>Effacer toute ta progression ?</b> Cette action est définitive.</p><div class="row"><button class="dark" id="ry">Oui, tout effacer</button><button id="rn">Annuler</button></div>`;
+    $('#ry').onclick=()=>{S=fresh();save();toast('Progression réinitialisée');views.reglages()};$('#rn').onclick=()=>$('#io').innerHTML=''};
+};
+
+/* ---------- clavier ---------- */
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;const h=location.hash.slice(1);
+  if(h==='entrainement'&&train&&!train.done&&train.cur){const c=train.cur;
+    if(!c.done){const k='1234'.indexOf(e.key)>=0?'1234'.indexOf(e.key):'abcd'.indexOf(e.key.toLowerCase());
+      if(k>=0&&e.key.length===1){c.sel=c.ord[k];renderQ();return}
+      if(e.key==='Enter'&&c.sel!==null){e.preventDefault();answer('sure')}else if(e.key.toLowerCase()==='h'&&c.sel!==null)answer('hes');else if(e.key.toLowerCase()==='n')answer(null,true)}
+    else if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();nextQ()}}
+  if(h==='flashcards'&&fc&&fc.i<fc.list.length){if(!fc.flip&&(e.key===' '||e.key==='Enter')){e.preventDefault();fc.flip=true;renderCard()}else if(fc.flip&&e.key==='1')rateCard(1);else if(fc.flip&&e.key==='2')rateCard(0)}
+  if(h==='examen'&&examState&&examState.running){const k='1234'.indexOf(e.key);if(k>=0){examState.qs[examState.i].sel=examState.qs[examState.i].ord[k];renderExam()}
+    if(e.key==='ArrowRight'&&examState.i<29){examState.i++;renderExam()}if(e.key==='ArrowLeft'&&examState.i>0){examState.i--;renderExam()}}
+});
+route();
+}
+</script>
+</body>
+</html>
